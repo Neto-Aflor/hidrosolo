@@ -3,9 +3,112 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Hidrosolo em Piracicaba, SP. Soluções em recursos hídricos, geotecnia, meio ambiente e mineração.">
+  <meta name="description" content="Soluções em recursos hídricos, perfuração de poços, geotecnia, meio ambiente e mineração. Conheça os serviços da Hidrosolo em Piracicaba/SP.">
   <meta name="robots" content="noindex">
-  <title>Hidrosolo · Recursos Hídricos, Geotecnia e Meio Ambiente</title>
+  <title>Hidrosolo | Recursos Hídricos e Geotecnia em Piracicaba</title>
+  <link rel="canonical" href="https://www.hidrosolosp.com.br/">
+  <meta property="og:title" content="Hidrosolo | Recursos Hídricos e Geotecnia em Piracicaba">
+  <meta property="og:description" content="Soluções em recursos hídricos, perfuração de poços, geotecnia, meio ambiente e mineração. Conheça os serviços da Hidrosolo em Piracicaba/SP.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://neto-aflor.github.io/hidrosolo/">
+  <meta property="og:image" content="https://neto-aflor.github.io/hidrosolo/assets/hero-hidrosolo-poster.webp">
+  <meta property="og:image:alt" content="Profissional ao lado de um poço em operação e equipamento de perfuração">
+  <meta property="og:site_name" content="Hidrosolo">
+  <meta property="og:locale" content="pt_BR">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "LocalBusiness",
+      "@id": "https://www.hidrosolosp.com.br/#hidrosolo",
+      "name": "Hidrosolo",
+      "url": "https://www.hidrosolosp.com.br/",
+      "logo": "https://www.hidrosolosp.com.br/assets/logo-hidrosolo.png",
+      "telephone": "+55 19 3042-6493",
+      "email": "contato@hidrosolosp.com.br",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Rua Campos Salles, 1827 · Cidade Jardim",
+        "addressLocality": "Piracicaba",
+        "addressRegion": "SP",
+        "postalCode": "13416-310",
+        "addressCountry": "BR"
+      },
+      "openingHoursSpecification": {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday"
+        ],
+        "opens": "08:00",
+        "closes": "18:00"
+      },
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Serviços Hidrosolo",
+        "itemListElement": [
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Recursos Hídricos"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Estudos Geotécnicos e Meio Físico"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Meio Ambiente"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Mineração"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Estudos Básicos e Pesquisas"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Projetos"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Inspeção Técnica e Manutenção"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Levantamentos com Drone"
+            }
+          }
+        ]
+      }
+    }
+  </script>
   <link rel="stylesheet" href="style.css">
   <script src="mobile-nav.js" defer></script>
   <link rel="icon" type="image/png" href="assets/icon_hidrosolo.png">
@@ -223,8 +326,8 @@
           <!-- Campos sem formulário de envio associado até a homologação. -->
           <fieldset aria-label="Dados da solicitação">
             <label for="nome">Nome *<input form="formulario-contato-envio-inativo" id="nome" name="nome" type="text" autocomplete="name" required></label>
-            <label for="empresa">Empresa<input form="formulario-contato-envio-inativo" id="empresa" name="empresa" type="text" autocomplete="organization"></label>
-            <label for="contato">Telefone / WhatsApp *<input form="formulario-contato-envio-inativo" id="contato" name="contato" type="tel" autocomplete="tel" placeholder="(11) 99999-9999" required></label>
+            <label for="form-empresa">Empresa<input form="formulario-contato-envio-inativo" id="form-empresa" name="empresa" type="text" autocomplete="organization"></label>
+            <label for="form-contato">Telefone / WhatsApp *<input form="formulario-contato-envio-inativo" id="form-contato" name="contato" type="tel" autocomplete="tel" placeholder="(11) 99999-9999" required></label>
             <label for="email">E-mail<input form="formulario-contato-envio-inativo" id="email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="seuemail@empresa.com.br"></label>
             <label class="form-field-full" for="endereco">Endereço / Local do serviço *<input form="formulario-contato-envio-inativo" id="endereco" name="endereco" type="text" required></label>
             <label for="cidade">Cidade *<input form="formulario-contato-envio-inativo" id="cidade" name="cidade" type="text" autocomplete="address-level2" required></label>
@@ -296,7 +399,7 @@
         return value;
       }
 
-      const phone = document.getElementById("contato");
+      const phone = document.getElementById("form-contato");
       phone.addEventListener("input", () => {
         const formatted = maskPhoneBR(formatPhoneLiteBR(phone.value));
         if (phone.value !== formatted) phone.value = formatted;
