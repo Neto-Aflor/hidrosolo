@@ -215,7 +215,7 @@
       <div class="wrap form-grid">
         <div class="section-intro">
           <h2 id="titulo-formulario">Envie sua solicitação</h2>
-          <p id="status-formulario" role="status">Informe o serviço desejado e onde será realizado. Nossa equipe entrará em contato.</p>
+          <p id="status-formulario">Informe o serviço desejado e onde será realizado. Nossa equipe entrará em contato.</p>
           <p class="form-privacy-note">Seus dados serão utilizados pela Hidrosolo para atender à sua solicitação, com apoio do AFLOR Flow. Consulte nosso <a href="privacidade/index.html" target="_blank" rel="noopener noreferrer">Aviso de Privacidade</a>.</p>
         </div>
         <!-- Os campos são associados ao formulário após o carregamento do handler de envio. -->
@@ -246,7 +246,10 @@
             <label class="form-field-full" for="solicitacao">Descreva sua necessidade *
               <textarea form="formulario-contato-envio-inativo" id="solicitacao" name="solicitacao" rows="4" placeholder="Descreva brevemente o serviço desejado e informações relevantes para a avaliação." required></textarea>
             </label>
-            <button class="button" type="button" disabled>Enviar solicitação</button>
+            <div class="form-field-full">
+              <button class="button" type="button" disabled>Enviar solicitação</button>
+              <p class="form-feedback" id="feedback-formulario" role="status"><svg class="icon" aria-hidden="true" hidden><use href="#icon-shield"></use></svg><span></span></p>
+            </div>
           </fieldset>
         </form>
       </div>
@@ -312,9 +315,17 @@
       const ROTA_SOLICITACAO = "https://ia-flow-gateway.analderneto.workers.dev/public/hidrosolo";
       const form = document.getElementById("formulario-contato");
       const button = form.querySelector("button");
-      const status = document.getElementById("status-formulario");
+      const status = document.getElementById("feedback-formulario");
+      const statusText = status.querySelector("span");
+      const successIcon = status.querySelector("svg");
       const pending = new Map();
       let inFlight = false;
+
+      function setFeedback(state, message) {
+        status.dataset.state = state;
+        successIcon.hidden = state !== "success";
+        statusText.textContent = message;
+      }
 
       function serializeRequest() {
         return JSON.stringify(Object.fromEntries(new FormData(form)));
@@ -360,7 +371,7 @@
 
         inFlight = true;
         button.disabled = true;
-        status.textContent = "Enviando solicitação…";
+        setFeedback("pending", "Enviando solicitação…");
         try {
           const serialized = serializeRequest();
           const storageKey = await getStorageKey(serialized);
@@ -378,9 +389,9 @@
 
           clearRequestId(storageKey);
           if (serializeRequest() === serialized) form.reset();
-          status.textContent = "Solicitação enviada. Nossa equipe entrará em contato.";
+          setFeedback("success", "Solicitação enviada com sucesso!");
         } catch {
-          status.textContent = "Não foi possível confirmar o envio. Seus dados continuam preenchidos. Tente novamente com os mesmos dados.";
+          setFeedback("error", "Não foi possível confirmar o envio. Seus dados continuam preenchidos. Tente novamente com os mesmos dados.");
         } finally {
           inFlight = false;
           button.disabled = false;
