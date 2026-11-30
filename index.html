@@ -215,12 +215,10 @@
       <div class="wrap form-grid">
         <div class="section-intro">
           <h2 id="titulo-formulario">Envie sua solicitação</h2>
-          <p id="status-formulario">Informe o serviço desejado e onde será realizado. Nossa equipe entrará em contato.</p>
+          <p id="status-formulario" role="status">Informe o serviço desejado e onde será realizado. Nossa equipe entrará em contato.</p>
           <p class="form-privacy-note">Seus dados serão utilizados pela Hidrosolo para atender à sua solicitação, com apoio do AFLOR Flow. Consulte nosso <a href="privacidade/index.html" target="_blank" rel="noopener noreferrer">Aviso de Privacidade</a>.</p>
         </div>
-        <!-- AFLOR: material pendente — backend próprio de contato.
-             Integração futura após homologação do endpoint próprio da Hidrosolo:
-             preservar solicitacao em negocios.campo_pers_01 como Solicitação Original. -->
+        <!-- Os campos são associados ao formulário após o carregamento do handler de envio. -->
         <form id="formulario-contato" method="dialog" aria-labelledby="titulo-formulario" aria-describedby="status-formulario">
           <!-- Campos sem formulário de envio associado até a homologação. -->
           <fieldset aria-label="Dados da solicitação">
@@ -305,6 +303,95 @@
       email.addEventListener("change", () => {
         email.value = email.value.replace(/\s/g, "");
       });
+    })();
+  </script>
+  <script>
+    (() => {
+      // Desativar o envio por este flag em caso de rollback.
+      const ENVIO_ATIVO = true;
+      const ROTA_SOLICITACAO = "https://ia-flow-gateway.analderneto.workers.dev/public/hidrosolo";
+      const form = document.getElementById("formulario-contato");
+      const button = form.querySelector("button");
+      const status = document.getElementById("status-formulario");
+      const pending = new Map();
+      let inFlight = false;
+
+      function serializeRequest() {
+        return JSON.stringify(Object.fromEntries(new FormData(form)));
+      }
+
+      async function getStorageKey(serialized) {
+        const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(serialized));
+        const fingerprint = Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, "0")).join("");
+        return "hidrosolo:solicitacao:" + fingerprint;
+      }
+
+      function getRequestId(key) {
+        if (pending.has(key)) return pending.get(key);
+
+        let requestId;
+        try {
+          requestId = sessionStorage.getItem(key);
+        } catch {
+          // Se o navegador restringir o armazenamento, o ID fica em memória nesta página.
+        }
+        if (!requestId) requestId = crypto.randomUUID();
+        pending.set(key, requestId);
+        try {
+          sessionStorage.setItem(key, requestId);
+        } catch {
+          // A chave permanece disponível nesta página.
+        }
+        return requestId;
+      }
+
+      function clearRequestId(key) {
+        pending.delete(key);
+        try {
+          sessionStorage.removeItem(key);
+        } catch {
+          // O armazenamento pode estar indisponível.
+        }
+      }
+
+      form.addEventListener("submit", async event => {
+        event.preventDefault();
+        if (!ENVIO_ATIVO || inFlight || !form.reportValidity()) return;
+
+        inFlight = true;
+        button.disabled = true;
+        status.textContent = "Enviando solicitação…";
+        try {
+          const serialized = serializeRequest();
+          const storageKey = await getStorageKey(serialized);
+          const payload = { ...JSON.parse(serialized), request_id: getRequestId(storageKey) };
+          const response = await fetch(ROTA_SOLICITACAO, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            credentials: "omit",
+            redirect: "error",
+            signal: AbortSignal.timeout(20000),
+            body: JSON.stringify(payload),
+          });
+          const result = await response.json();
+          if (!response.ok || result?.success !== true) throw new Error("envio_nao_confirmado");
+
+          clearRequestId(storageKey);
+          if (serializeRequest() === serialized) form.reset();
+          status.textContent = "Solicitação enviada. Nossa equipe entrará em contato.";
+        } catch {
+          status.textContent = "Não foi possível confirmar o envio. Seus dados continuam preenchidos. Tente novamente com os mesmos dados.";
+        } finally {
+          inFlight = false;
+          button.disabled = false;
+        }
+      });
+
+      if (ENVIO_ATIVO) {
+        form.querySelectorAll('[form="formulario-contato-envio-inativo"]').forEach(field => field.removeAttribute("form"));
+        button.type = "submit";
+        button.disabled = false;
+      }
     })();
   </script>
 </body>
