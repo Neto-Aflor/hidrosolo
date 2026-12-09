@@ -392,7 +392,7 @@ em { color: var(--green); font-style: normal; }
 .privacy-page .privacy-content a { color: var(--green); font-weight: 650; }
 
 .site-footer { padding-block: 1.6rem; color: #e0edf4; background: #061e31; }
-.footer-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem 2rem; overflow-wrap: anywhere; }
+.footer-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem 2rem; overflow-wrap: anywhere; font-size: 16px; }
 .footer-grid address { font-style: normal; }
 .footer-grid strong { color: #fff; font-size: 1.15rem; }
 .footer-links a, .footer-links a:hover, .footer-links a:focus { text-decoration: none; }
@@ -401,6 +401,7 @@ em { color: var(--green); font-style: normal; }
 .footer-credit {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
   gap: .5rem 1rem;
   margin-top: 1.3rem;
   padding-top: 1rem;
